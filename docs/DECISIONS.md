@@ -140,3 +140,7 @@ una instalación comercial ni una solución durable. Solo se inicializa una base
 aislada; una existente incompatible se rechaza, sin reparación ni migración implícita.
 No incorpora funciones futuras F6/F7 ni certifica impresión física. Guía y validación:
 [CLOUD_DEMO.md](CLOUD_DEMO.md). La prueba estática anterior no equivale a esta demo funcional.
+
+### ADR-P24 · Simulador comercial adicional (2026-12-12)
+
+Se incorpora punto24/ como publicación autónoma con historial sintético, acciones reversibles de demostración y motor estadístico sin APIs. El servicio Cloudflare independiente conserva el estado en el navegador de cada visitante. No reemplaza la demo funcional de ADR-015. No usa las rutas autenticadas, saldos ni datos del POS. Pagos mixtos y turnos son escenarios comerciales simulados. La versión funcional mantiene las reglas existentes. Ver punto24/README.md para alcance, pruebas y limitaciones.

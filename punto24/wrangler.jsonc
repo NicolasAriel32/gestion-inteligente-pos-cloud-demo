@@ -1,0 +1,7 @@
+{
+  "name": "gi-punto24-demo",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-23",
+  "workers_dev": true,
+  "send_metrics": false
+}
