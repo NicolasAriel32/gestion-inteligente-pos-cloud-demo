@@ -1,0 +1,7 @@
+const GI=require('./gi-intelligence.cjs'),assert=require('node:assert/strict'),test=require('node:test')
+const t=(age,ids)=>({age,hour:20,shift:1,total:100*ids.length,pay:{Efectivo:100*ids.length},lines:ids.map(id=>({id,p:100,q:1,c:70}))})
+test('margen y cobros en centavos',()=>{const a=GI.aggregate([t(1,[1,2])]);assert.equal(a.margin,60);assert.equal(a.payments.Efectivo,200)})
+test('no confunde popularidad y afinidad',()=>{let rows=Array.from({length:100},(_,i)=>t(1,i<50?[0,1]:[1]));assert.equal(GI.pair(rows,0,1).eligible,false)})
+test('descarta muestras insuficientes',()=>assert.equal(GI.pair([t(1,[0,1])],0,1).eligible,false))
+test('reposición de siete días',()=>assert.equal(GI.inventory([{id:1,stock:1,c:200}],Array.from({length:20},()=>t(1,[1])))[0].order,4))
+test('pronóstico estable sin mirar el día actual',()=>{let data=Array.from({length:56},(_,i)=>t(i+1,[0]));data.push(t(0,[0,1]));assert.deepEqual(GI.forecast(data),{next:100,error:0})})
